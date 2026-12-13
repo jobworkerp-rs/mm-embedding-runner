@@ -167,7 +167,7 @@ Integration-test devices are selected from build features (`--features cuda` -> 
   | Asset | Requirements |
   |---|---|
   | `mm_embedding_runner-x86_64_v3-linux.so.xz` | x86-64-v3 CPU (AVX2 / FMA / F16C / BMI2, Haswell or newer), glibc 2.39 and libstdc++ GLIBCXX 3.4.33 or newer (Ubuntu 24.04 / Debian 13 or newer) |
-  | `mm_embedding_runner_cuda-x86_64_v3-linux-cuda12.8-cc89.so.xz` | The CPU build's requirements, plus an NVIDIA GPU with compute capability 8.9 or newer, driver R570 or newer, and the CUDA 12 runtime libraries (`libcudart.so.12`, `libcublas.so.12`, `libcublasLt.so.12`, `libcurand.so.10`, `libnvrtc.so.12`). The kernels ship as PTX and are JIT-compiled by the driver on first load |
+  | `mm_embedding_runner_cuda-x86_64_v3-linux-cuda13.0-cc89.so.xz` | The CPU build's requirements, plus an NVIDIA GPU with compute capability 8.9 or newer, driver R580 or newer, and the CUDA 13 runtime libraries (`libcudart.so.13`, `libcublas.so.13`, `libcublasLt.so.13`, `libcurand.so.10`, `libnvrtc.so.13`). The kernels ship as PTX and are JIT-compiled by the driver on first load |
   | `mm_embedding_runner_metal-aarch64-darwin.dylib.xz` | Apple Silicon, macOS 14 or newer. The library is only ad-hoc signed; if macOS refuses to load a browser download, fetch it with `curl` or remove the attribute with `xattr -d com.apple.quarantine` |
 - The CPU and CUDA builds share the plugin name, so deploy only one of them per host (for example CPU -> `runner/`, CUDA -> `cuda_runner/`).
 - ModernBERT ONNX runs on the ONNX Runtime CPU execution provider in the prebuilt binaries; `onnx-cuda` / `onnx-coreml` require a source build.

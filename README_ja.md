@@ -167,7 +167,7 @@ integration テストの推論デバイスはビルド時の feature から自�
   | 成果物 | 動作要件 |
   |---|---|
   | `mm_embedding_runner-x86_64_v3-linux.so.xz` | x86-64-v3 の CPU（AVX2 / FMA / F16C / BMI2、Haswell 以降）、glibc 2.39 / libstdc++（GLIBCXX 3.4.33）以上（Ubuntu 24.04 / Debian 13 以降） |
-  | `mm_embedding_runner_cuda-x86_64_v3-linux-cuda12.8-cc89.so.xz` | CPU 版の要件に加え、compute capability 8.9 以上の NVIDIA GPU、ドライバ R570 以上、CUDA 12 のランタイムライブラリ（`libcudart.so.12` / `libcublas.so.12` / `libcublasLt.so.12` / `libcurand.so.10` / `libnvrtc.so.12`）。カーネルは PTX で同梱され、初回のロード時にドライバが JIT コンパイルします |
+  | `mm_embedding_runner_cuda-x86_64_v3-linux-cuda13.0-cc89.so.xz` | CPU 版の要件に加え、compute capability 8.9 以上の NVIDIA GPU、ドライバ R580 以上、CUDA 13 のランタイムライブラリ（`libcudart.so.13` / `libcublas.so.13` / `libcublasLt.so.13` / `libcurand.so.10` / `libnvrtc.so.13`）。カーネルは PTX で同梱され、初回のロード時にドライバが JIT コンパイルします |
   | `mm_embedding_runner_metal-aarch64-darwin.dylib.xz` | Apple Silicon、macOS 14 以降。ad-hoc 署名のみのため、ブラウザで取得したファイルは読み込みを拒否されることがあります（`curl` で取得するか、`xattr -d com.apple.quarantine` で属性を外してください） |
 - CPU 版と CUDA 版はプラグイン名が同じなので、1 つのホストにはどちらか一方だけを配置します（例: CPU 版 → `runner/`、CUDA 版 → `cuda_runner/`）。
 - 配布バイナリでは、ModernBERT ONNX は ONNX Runtime の CPU 実行で動きます。`onnx-cuda` / `onnx-coreml` を使う場合はソースからビルドしてください。
