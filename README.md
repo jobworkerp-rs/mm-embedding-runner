@@ -170,6 +170,13 @@ Integration-test devices are selected from build features (`--features cuda` -> 
   | `mm_embedding_runner_cuda-x86_64_v3-linux-cuda13.0-cc89.so.xz` | The CPU build's requirements, plus an NVIDIA GPU with compute capability 8.9 or newer, driver R580 or newer, and the CUDA 13 runtime libraries (`libcudart.so.13`, `libcublas.so.13`, `libcublasLt.so.13`, `libcurand.so.10`, `libnvrtc.so.13`). The kernels ship as PTX and are JIT-compiled by the driver on first load |
   | `mm_embedding_runner_metal-aarch64-darwin.dylib.xz` | Apple Silicon, macOS 14 or newer. The library is only ad-hoc signed; if macOS refuses to load a browser download, fetch it with `curl` or remove the attribute with `xattr -d com.apple.quarantine` |
 - The CPU and CUDA builds share the plugin name, so deploy only one of them per host (for example CPU -> `runner/`, CUDA -> `cuda_runner/`).
+- Each release also carries the manifest for the [jobworkerp plugin registry](https://github.com/jobworkerp-rs/jobworkerp-plugin-registry) (`jobworkerp-plugin.fastembed-mm-embedding.json`); the definition is `plugin-variants/fastembed-mm-embedding.json`. A plugin installed from the registry is registered under the registry's runner name, while a library placed in `PLUGINS_RUNNER_DIR` keeps its own name `MultimodalEmbeddingRunner`.
+
+  | Registry id | Runner name | Variants |
+  |---|---|---|
+  | `fastembed-mm-embedding` | `FastembedMultimodalEmbeddingRunner` | `cpu-v3`, `cuda13.0-cc89`, `metal` |
+
+  The registry has no field for the x86-64-v3 requirement yet, so jobworkerp-conductor does not check it: install `cpu-v3` or `cuda13.0-cc89` only on hosts with an x86-64-v3 CPU.
 - ModernBERT ONNX runs on the ONNX Runtime CPU execution provider in the prebuilt binaries; `onnx-cuda` / `onnx-coreml` require a source build.
 - TLS uses **rustls** and does not depend on OpenSSL (`libssl` / `libcrypto`). The generated `.so` can be loaded on Linux environments without depending on the host OpenSSL version.
 
