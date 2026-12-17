@@ -176,7 +176,7 @@ integration テストの推論デバイスはビルド時の feature から自�
   |---|---|---|
   | `fastembed-mm-embedding` | `FastembedMultimodalEmbeddingRunner` | `cpu-v3`、`cuda13.0-cc89`、`metal` |
 
-  レジストリにはまだ x86-64-v3 の要件を表す項目がないため、jobworkerp-conductor はこれを確かめません。`cpu-v3` と `cuda13.0-cc89` は x86-64-v3 の CPU のホストにだけインストールしてください。
+  `cpu-v3` と `cuda13.0-cc89` は x86-64-v3（AVX2）の CPU を要し、レジストリに `requires.x86_64_level` として宣言しています。jobworkerp-conductor 0.1.6 以降は、jobworkerp 0.28.0 以降が報告する CPU の level と照らしてこれを確かめます（それより前の jobworkerp では、確かめられないという警告になります）。それより前の conductor は、これらのビルドを対応していないものとして扱います。`PLUGINS_RUNNER_DIR` に自分で置く場合は、先に CPU を確かめてください。
 - 配布バイナリでは、ModernBERT ONNX は ONNX Runtime の CPU 実行で動きます。`onnx-cuda` / `onnx-coreml` を使う場合はソースからビルドしてください。
 - TLS には **rustls** を使用し、OpenSSL（`libssl` / `libcrypto`）には依存しません。生成される `.so` はホストの OpenSSL バージョンに依存せず任意の Linux 環境で `dlopen` できます。
 

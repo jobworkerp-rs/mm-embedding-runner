@@ -176,7 +176,7 @@ Integration-test devices are selected from build features (`--features cuda` -> 
   |---|---|---|
   | `fastembed-mm-embedding` | `FastembedMultimodalEmbeddingRunner` | `cpu-v3`, `cuda13.0-cc89`, `metal` |
 
-  The registry has no field for the x86-64-v3 requirement yet, so jobworkerp-conductor does not check it: install `cpu-v3` or `cuda13.0-cc89` only on hosts with an x86-64-v3 CPU.
+  The `cpu-v3` and `cuda13.0-cc89` builds need an x86-64-v3 CPU (AVX2) and declare it as `requires.x86_64_level` in the registry. jobworkerp-conductor 0.1.6 or later checks it against the CPU level that jobworkerp 0.28.0 or later reports; with an older jobworkerp it warns that the level cannot be verified. Older conductor versions treat these builds as unsupported. If you place a build in `PLUGINS_RUNNER_DIR` yourself, check the CPU first.
 - ModernBERT ONNX runs on the ONNX Runtime CPU execution provider in the prebuilt binaries; `onnx-cuda` / `onnx-coreml` require a source build.
 - TLS uses **rustls** and does not depend on OpenSSL (`libssl` / `libcrypto`). The generated `.so` can be loaded on Linux environments without depending on the host OpenSSL version.
 
